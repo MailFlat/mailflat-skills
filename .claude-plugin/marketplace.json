@@ -1,0 +1,24 @@
+{
+  "name": "mailflat",
+  "owner": {
+    "name": "Yentar Labs LLC",
+    "url": "https://mailflat.net"
+  },
+  "plugins": [
+    {
+      "name": "mailflat",
+      "source": "./",
+      "description": "Real, permanent email inboxes an agent can open from code: read one-time codes, send DKIM-signed mail, manage addresses, or drive it all over MCP.",
+      "version": "0.1.0",
+      "homepage": "https://mailflat.net",
+      "license": "MIT",
+      "skills": [
+        "./skills/mailflat",
+        "./skills/mailflat-otp",
+        "./skills/mailflat-send",
+        "./skills/mailflat-inboxes",
+        "./skills/mailflat-mcp"
+      ]
+    }
+  ]
+}
