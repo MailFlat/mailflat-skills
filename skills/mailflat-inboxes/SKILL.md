@@ -27,7 +27,7 @@ const inbox = await mf.create({ label: "ci", retentionHours: 2 });
 
 | Endpoint | What it does | Returns |
 | --- | --- | --- |
-| POST /api/v1/inboxes | Open an inbox | { ok, address, api_key, retention_hours } |
+| POST /api/v1/inboxes | Open an inbox, needs inbox:manage | { ok, address, name, retention_hours } |
 | GET /api/v1/inboxes | Every inbox this key opened | { ok, inboxes: [...] } |
 | GET /api/v1/inboxes/{address}/latest | Newest message, the polling call | { ok, email: {...} \| null } |
 | GET /api/v1/inboxes/{address}/messages | Every message, newest first | { ok, emails: [...] } |

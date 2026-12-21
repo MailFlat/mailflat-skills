@@ -64,7 +64,7 @@ await inbox.delete();
 ## Core rules
 
 - Every call to `https://mailflat.net/api/v1` carries `X-API-Key: mf_live_...`. Keep the key in an environment variable, never in the repo.
-- Getting a key needs a human once: MailFlat is in invited early access, so public sign-up is not open. Request access at https://mailflat.net/signup, then create the key under Agents -> API keys. An agent cannot issue itself a key today.
+- Getting a key needs a human once: sign-up is open and free at https://mailflat.net/signup, no card needed. Create the key under Agents -> API keys. Tick "Read messages" (`inbox:read`, on by default) and "Create and delete inboxes" (`inbox:manage`); a key that only reads cannot open an inbox and the first call fails with 403. An agent cannot issue itself a key today, whatever permissions it holds.
 - The address comes from `prefix`, not `label`. `label` is a display name only, it never appears in the address.
 - Poll no faster than every 2-3 seconds, and always pass a timeout. A poll loop without a deadline turns a missing email into a hung job.
 - One-time codes are extracted server-side and handed to you as a field. Never write a regex over the message body.
@@ -85,7 +85,8 @@ Each of these has bitten someone. They are not obvious from the method signature
 7. **`spam` is `null` when a message was never scanned.** `null` is not the same as clean, and `0.0` is a real score.
 8. **Attachments come back as metadata only.** The bytes live behind a separate endpoint, so listing an inbox never drags whole files through the response.
 9. **Deleting a message is not deleting the inbox.** The address survives and stays yours; only its contents go.
-10. **Do not mix credentials.** Account keys (`mf_live_...`) belong to `/api/v1`. The session API used by the web app takes a bearer token, and swapping them produces a confusing 401 on an otherwise correct request.
+10. **A key carries permissions, and a new one only reads.** `POST /api/v1/inboxes` needs `inbox:manage`, sending needs `email:send`, deleting one message needs `message:write`. Missing one is a 403 that names the scope it wanted, so read the message rather than retrying.
+11. **Do not mix credentials.** Account keys (`mf_live_...`) belong to `/api/v1`. The per-inbox paths used by the web app take a bearer token or that inbox's own `mf_sk_...` key, and an account key there is refused with 403 on an otherwise correct request. An inbox key on `/api/v1` is fine and sees only its own inbox.
 
 ## What a message looks like
 
@@ -100,6 +101,7 @@ Each of these has bitten someone. They are not obvious from the method signature
 | `tag` | `tag` | `tag` | Plus-addressing tag, if the sender used one |
 | `received_at` | `receivedAt` | `received_at` | When it landed |
 | `is_encrypted` | `isEncrypted` | `is_encrypted` | True on end-to-end encrypted inboxes, where body and code are unavailable |
+| `risk` | `risk` | `risk` | Label on received mail that may be trying to manipulate an agent: low, medium or high. Null when not assessed |
 
 ## References
 

@@ -28,8 +28,8 @@ npx skills add MailFlat/mailflat-skills/skills/mailflat-otp
 
 ## Before an agent can use any of this
 
-MailFlat is in invited early access, so public sign-up is not open yet. A human requests
-access at [mailflat.net/signup](https://mailflat.net/signup), creates an account key under
+Sign-up is open and free, no card needed. A human creates an account at
+[mailflat.net/signup](https://mailflat.net/signup), makes an account key under
 **Agents -> API keys**, and hands it to the agent as `MAILFLAT_API_KEY`. An agent cannot
 issue itself a key today.
 
